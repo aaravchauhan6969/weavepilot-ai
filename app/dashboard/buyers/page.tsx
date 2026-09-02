@@ -21,6 +21,7 @@ type Buyer = {
   match: number;
   interestedIn: string[];
   description: string;
+  aiReason?: string;
 };
 
 const buyers: Buyer[] = [
@@ -79,6 +80,10 @@ export default function BuyersPage() {
   const [selectedProduct, setSelectedProduct] = useState(products[0]);
   const [showResults, setShowResults] = useState(false);
   const [search, setSearch] = useState("");
+  const [loading, setLoading] = useState(false);
+const [aiMatches, setAiMatches] = useState<
+  { name: string; match: number; reason: string }[]
+>([]);
 
   const filteredBuyers = buyers.filter((buyer) => {
     const query = search.toLowerCase();
@@ -89,10 +94,37 @@ export default function BuyersPage() {
       buyer.location.toLowerCase().includes(query)
     );
   });
+async function findBuyers() {
+  setLoading(true);
+  setShowResults(false);
+  setAiMatches([]);
 
-  function findBuyers() {
+  try {
+    const response = await fetch("/api/ai", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        mode: "buyer-matching",
+        productName: selectedProduct,
+      }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Failed to find buyers.");
+    }
+
+    setAiMatches(data.matches);
     setShowResults(true);
+  } catch (error) {
+    console.error("Buyer matching error:", error);
+  } finally {
+    setLoading(false);
   }
+}
 
   return (
     <div className="space-y-6">
@@ -156,7 +188,7 @@ export default function BuyersPage() {
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-900"
           >
             <Sparkles className="h-4 w-4 text-amber-400" />
-            Find Matching Buyers
+            {loading ? "Finding Buyers..." : "Find Matching Buyers"}
           </button>
         </div>
       </div>
@@ -193,9 +225,22 @@ export default function BuyersPage() {
 
           {/* Buyer Cards */}
           <div className="grid gap-5 lg:grid-cols-2">
-            {filteredBuyers.map((buyer) => (
-              <BuyerCard key={buyer.id} buyer={buyer} />
-            ))}
+            {aiMatches.map((match) => {
+  const buyer = buyers.find((item) => item.name === match.name);
+
+  if (!buyer) return null;
+
+  return (
+    <BuyerCard
+      key={buyer.id}
+      buyer={{
+        ...buyer,
+        match: match.match,
+        aiReason: match.reason,
+      }}
+    />
+  );
+})}
           </div>
 
           {filteredBuyers.length === 0 && (
@@ -304,6 +349,22 @@ function BuyerCard({ buyer }: { buyer: Buyer }) {
       <p className="mt-4 text-sm leading-relaxed text-stone-600">
         {buyer.description}
       </p>
+
+      {buyer.aiReason && (
+  <div className="mt-4 rounded-xl bg-indigo-50 p-3">
+    <div className="flex items-center gap-2">
+      <Sparkles className="h-4 w-4 text-indigo-700" />
+
+      <span className="text-xs font-semibold text-indigo-950">
+        Why this is a good match
+      </span>
+    </div>
+
+    <p className="mt-1 text-sm text-indigo-900">
+      {buyer.aiReason}
+    </p>
+  </div>
+)}
 
       {/* Interested in */}
       <div className="mt-5">

@@ -1,36 +1,132 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🧵 WeavePilot AI
 
-## Getting Started
+### AI-Powered Business Assistant for India's Artisan & Handloom Economy
 
-First, run the development server:
+> **Sell Smarter. Earn Better. Reach More Buyers.**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+WeavePilot AI is an AI-powered business operating system designed to help Indian artisans and small craft businesses manage, market, price, and sell their products more effectively.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The platform combines AI-powered assistance with practical business tools such as smart pricing, buyer matching, product description generation, and business insights — all in one simple dashboard.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🚀 Features
 
-## Learn More
+### 🤖 AI Business Assistant
+Ask business-related questions and get practical AI-powered guidance.
 
-To learn more about Next.js, take a look at the following resources:
+Examples:
+- Pricing advice
+- Finding potential buyers
+- Marketing suggestions
+- Business insights
+- Product selling strategies
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### ✍️ AI Product Descriptions
+Generate professional product descriptions using AI.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Provide details such as:
+- Product name
+- Material
+- Craft type
+- Target customer
+- Preferred language
 
-## Deploy on Vercel
+WeavePilot generates a ready-to-use product description.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 🎯 AI Buyer Matching
+Find the most suitable buyers for a product.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The system:
+- Analyzes the product
+- Evaluates available buyer profiles
+- Generates a match score
+- Explains why each buyer is a good match
+- Ranks buyers from best to lowest match
+
+### 💰 Smart Pricing
+Helps artisans estimate suitable selling prices based on product information and business considerations.
+
+> Pricing recommendations are estimates and should be adjusted according to actual costs and market conditions.
+
+### 📊 Business Dashboard
+A centralized dashboard provides an overview of business activity and key performance information.
+
+### 📦 Product Management
+Manage and organize craft products from a single interface.
+
+### 🧾 Quotation Support
+Designed to help artisans prepare professional quotations for potential buyers.
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Lucide React
+- Recharts
+
+### Backend
+- Next.js API Routes
+- Node.js
+
+### AI
+- Google Gemini API
+
+### Database
+- SQLite for the prototype
+- PostgreSQL planned for production
+
+### Development Tools
+- VS Code
+- Git
+- GitHub
+
+---
+
+## 🏗️ Project Structure
+
+```text
+weavepilot-ai/
+│
+├── app/
+│   ├── api/
+│   │   └── ai/
+│   │       └── route.ts
+│   │
+│   ├── dashboard/
+│   │   ├── page.tsx
+│   │   │
+│   │   ├── ai-sales/
+│   │   │   └── page.tsx
+│   │   │
+│   │   ├── products/
+│   │   │   └── page.tsx
+│   │   │
+│   │   ├── descriptions/
+│   │   │   └── page.tsx
+│   │   │
+│   │   ├── buyers/
+│   │   │   └── page.tsx
+│   │   │
+│   │   ├── pricing/
+│   │   │   └── page.tsx
+│   │   │
+│   │   └── quotations/
+│   │       └── page.tsx
+│   │
+│   └── page.tsx
+│
+├── components/
+├── lib/
+├── types/
+├── public/
+│
+├── .env.local
+├── package.json
+└── README.md
