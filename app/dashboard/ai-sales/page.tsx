@@ -1,5 +1,5 @@
 "use client";
-
+import ReactMarkdown from "react-markdown";
 import {
   Bot,
   Send,
@@ -217,17 +217,7 @@ export default function AISalesPage() {
                       ? "justify-end"
                       : "justify-start"
                   }`}
-                >{loading && (
-  <div className="flex gap-3">
-    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-950 text-amber-400">
-      <Bot className="h-4 w-4" />
-    </div>
-
-    <div className="rounded-2xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm text-stone-500">
-      WeavePilot is thinking...
-    </div>
-  </div>
-)}
+                >
                   {message.role === "assistant" && (
                     <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-950 text-amber-400">
                       <Bot className="h-4 w-4" />
@@ -241,7 +231,39 @@ export default function AISalesPage() {
                         : "border border-stone-200 bg-stone-50 text-stone-700"
                     }`}
                   >
-                    {message.content}
+                    <ReactMarkdown
+  components={{
+    h3: ({ children }) => (
+      <h3 className="mt-4 mb-2 text-sm font-semibold text-indigo-950">
+        {children}
+      </h3>
+    ),
+
+    p: ({ children }) => (
+      <p className="mb-2 leading-relaxed">
+        {children}
+      </p>
+    ),
+
+    ul: ({ children }) => (
+      <ul className="mb-3 list-disc space-y-1 pl-5">
+        {children}
+      </ul>
+    ),
+
+    li: ({ children }) => (
+      <li>{children}</li>
+    ),
+
+    strong: ({ children }) => (
+      <strong className="font-semibold text-indigo-950">
+        {children}
+      </strong>
+    ),
+  }}
+>
+  {message.content}
+</ReactMarkdown>
                   </div>
 
                   {message.role === "user" && (
@@ -251,6 +273,17 @@ export default function AISalesPage() {
                   )}
                 </div>
               ))}
+              {loading && (
+  <div className="flex gap-3">
+    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-950 text-amber-400">
+      <Bot className="h-4 w-4" />
+    </div>
+
+    <div className="rounded-2xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm text-stone-500">
+      WeavePilot is thinking...
+    </div>
+  </div>
+)}
             </div>
           )}
         </div>

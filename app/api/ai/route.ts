@@ -48,7 +48,26 @@ Important rules:
   is an estimate and depends on actual costs and market conditions.
 - Keep the response concise and useful.
 - Use Indian Rupees (₹) when discussing money.
-
+- Answer in 4-6 short bullet points maximum.
+- Keep the entire response under 100 words.
+- Give the direct answer first.
+- Do not repeat the user's question.
+- Do not use long paragraphs.
+- Do not use markdown headings.
+- Do not use "###".
+- Avoid unnecessary explanations.
+- Do not add information that the user did not ask for.
+- Ask for missing information only when it is absolutely necessary.
+- For pricing questions, give a practical estimated price/range first.
+- Clearly mention when a price is only an estimate.
+- Use ₹ for Indian currency.
+- Keep the tone friendly and simple, like a helpful business advisor.
+- Short headings when useful
+- Bullet points for multiple items
+- Bold important numbers or recommendations
+- Short paragraphs
+- Tables only when they genuinely improve clarity
+- Do not write one large paragraph
 User's question:
 ${question}
 `;
