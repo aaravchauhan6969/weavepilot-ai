@@ -1,26 +1,281 @@
 @import "tailwindcss";
 
+/* =========================================
+   WEAVEPILOT AI — DESIGN SYSTEM
+   ========================================= */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core Colors */
+  --background: #f8f7f4;
+  --foreground: #17151f;
+
+  /* Brand */
+  --brand: #5b4bb7;
+  --brand-dark: #44358f;
+  --brand-light: #eeeaff;
+
+  /* Accent */
+  --accent: #d97757;
+  --accent-light: #fff0e9;
+
+  /* Surfaces */
+  --surface: #ffffff;
+  --surface-soft: #f3f1ed;
+  --surface-muted: #ebe8e2;
+
+  /* Borders */
+  --border: #e5e1da;
+  --border-light: #eeeae4;
+
+  /* Text */
+  --text-primary: #17151f;
+  --text-secondary: #65616d;
+  --text-muted: #96919c;
+
+  /* Status */
+  --success: #3f8f6b;
+  --warning: #c58a35;
+  --danger: #c65c5c;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(31, 27, 45, 0.04);
+  --shadow-md: 0 8px 30px rgba(31, 27, 45, 0.07);
+  --shadow-lg: 0 18px 50px rgba(31, 27, 45, 0.1);
+
+  /* Radius */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-light: var(--brand-light);
+
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+
+  --color-surface: var(--surface);
+  --color-surface-soft: var(--surface-soft);
+  --color-surface-muted: var(--surface-muted);
+
+  --color-border: var(--border);
+  --color-border-light: var(--border-light);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* =========================================
+   BASE
+   ========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* =========================================
+   SELECTION
+   ========================================= */
+
+::selection {
+  background: #dcd5ff;
+  color: #33256f;
+}
+
+/* =========================================
+   SCROLLBAR
+   ========================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c9c4cf;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #aaa3b3;
+}
+
+/* =========================================
+   FOCUS
+   ========================================= */
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+}
+
+/* =========================================
+   WEAVE TEXTURE
+   ========================================= */
+
+.weave-pattern {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(91, 75, 183, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      rgba(91, 75, 183, 0.035) 1px,
+      transparent 1px
+    );
+  background-size: 18px 18px;
+}
+
+/* =========================================
+   GLASS EFFECT
+   ========================================= */
+
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(229, 225, 218, 0.8);
+}
+
+/* =========================================
+   CARD
+   ========================================= */
+
+.wp-card {
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.wp-card:hover {
+  border-color: var(--border);
+  box-shadow: var(--shadow-md);
+}
+
+/* =========================================
+   AI GLOW
+   ========================================= */
+
+.ai-glow {
+  box-shadow:
+    0 0 0 1px rgba(91, 75, 183, 0.08),
+    0 12px 40px rgba(91, 75, 183, 0.12);
+}
+
+/* =========================================
+   BUTTON TRANSITIONS
+   ========================================= */
+
+.wp-button {
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+.wp-button:hover {
+  transform: translateY(-1px);
+}
+
+.wp-button:active {
+  transform: translateY(0);
+}
+
+/* =========================================
+   PAGE ANIMATION
+   ========================================= */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 400ms ease-out both;
+}
+
+/* =========================================
+   AI PULSE
+   ========================================= */
+
+@keyframes ai-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(91, 75, 183, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px rgba(91, 75, 183, 0);
+  }
+}
+
+.ai-pulse {
+  animation: ai-pulse 2.5s infinite;
+}
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 768px) {
+  :root {
+    --radius-lg: 18px;
+    --radius-xl: 22px;
+  }
 }

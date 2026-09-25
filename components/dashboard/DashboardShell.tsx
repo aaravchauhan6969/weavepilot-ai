@@ -8,20 +8,30 @@ type DashboardShellProps = {
   children: React.ReactNode;
 };
 
-// Reusable shell shared by every /dashboard/* page. Handles the
-// sidebar + header layout and mobile menu state in one place, so
-// individual pages only need to render their own content.
-export default function DashboardShell({ children }: DashboardShellProps) {
+export default function DashboardShell({
+  children,
+}: DashboardShellProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-stone-50">
-      <Sidebar open={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
+    <div className="min-h-screen bg-[#f8f7f4]">
+      {/* Sidebar */}
+      <Sidebar
+        open={mobileMenuOpen}
+        onClose={() => setMobileMenuOpen(false)}
+      />
 
-      {/* lg:pl-64 leaves room for the fixed sidebar on desktop */}
-      <div className="flex min-h-screen flex-col lg:pl-64">
-        <DashboardHeader onMenuClick={() => setMobileMenuOpen(true)} />
-        <main className="flex-1 px-4 py-6 sm:px-8 sm:py-8">{children}</main>
+      {/* Main application */}
+      <div className="flex min-h-screen flex-col lg:pl-[270px]">
+        <DashboardHeader
+          onMenuClick={() => setMobileMenuOpen(true)}
+        />
+
+        <main className="flex-1 px-4 py-6 sm:px-7 sm:py-8 lg:px-9">
+          <div className="mx-auto w-full max-w-[1600px]">
+            {children}
+          </div>
+        </main>
       </div>
     </div>
   );

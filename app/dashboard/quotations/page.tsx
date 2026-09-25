@@ -11,8 +11,8 @@ import {
   Building2,
   CheckCircle2,
 } from "lucide-react";
-
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 
 type QuoteItem = {
   id: number;
@@ -22,6 +22,8 @@ type QuoteItem = {
 };
 
 export default function QuotationsPage() {
+  const searchParams = useSearchParams();
+
   const [artisanName, setArtisanName] = useState("");
   const [buyerName, setBuyerName] = useState("");
   const [buyerCompany, setBuyerCompany] = useState("");
@@ -38,6 +40,51 @@ export default function QuotationsPage() {
 
   const [generated, setGenerated] = useState(false);
 
+  // =====================================================
+  // AI QUOTATION DATA FROM URL
+  // =====================================================
+
+  useEffect(() => {
+    const product = searchParams.get("product");
+    const quantity = searchParams.get("quantity");
+    const price = searchParams.get("price");
+    const buyer = searchParams.get("buyer");
+    const company = searchParams.get("company");
+    const email = searchParams.get("email");
+
+    const hasAIData =
+      product || quantity || price || buyer || company || email;
+
+    if (!hasAIData) return;
+
+    setItems([
+      {
+        id: 1,
+        product: product || "",
+        quantity: Number(quantity) || 1,
+        price: Number(price) || 0,
+      },
+    ]);
+
+    if (buyer) {
+      setBuyerName(buyer);
+    }
+
+    if (company) {
+      setBuyerCompany(company);
+    }
+
+    if (email) {
+      setBuyerEmail(email);
+    }
+
+    setGenerated(false);
+  }, [searchParams]);
+
+  // =====================================================
+  // ADD PRODUCT
+  // =====================================================
+
   function addItem() {
     setItems([
       ...items,
@@ -50,11 +97,19 @@ export default function QuotationsPage() {
     ]);
   }
 
+  // =====================================================
+  // REMOVE PRODUCT
+  // =====================================================
+
   function removeItem(id: number) {
     if (items.length === 1) return;
 
     setItems(items.filter((item) => item.id !== id));
   }
+
+  // =====================================================
+  // UPDATE PRODUCT
+  // =====================================================
 
   function updateItem(
     id: number,
@@ -73,6 +128,10 @@ export default function QuotationsPage() {
     );
   }
 
+  // =====================================================
+  // GENERATE QUOTATION
+  // =====================================================
+
   function generateQuotation() {
     setGenerated(true);
   }
@@ -83,12 +142,12 @@ export default function QuotationsPage() {
   );
 
   const gst = subtotal * 0.05;
-
   const grandTotal = subtotal + gst;
 
   return (
     <div className="space-y-6">
       {/* Header */}
+
       <div>
         <div className="flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-950 text-amber-400">
@@ -107,10 +166,35 @@ export default function QuotationsPage() {
         </div>
       </div>
 
+      {/* AI PREFILL NOTICE */}
+
+      {searchParams.get("product") && (
+        <div className="flex items-start gap-3 rounded-2xl border border-indigo-200 bg-indigo-50 p-4">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-950 text-amber-400">
+            <Sparkles className="h-4 w-4" />
+          </div>
+
+          <div>
+            <p className="text-sm font-semibold text-indigo-950">
+              AI quotation data loaded
+            </p>
+
+            <p className="mt-1 text-xs leading-relaxed text-indigo-700">
+              WeavePilot has pre-filled the quotation using the information
+              provided by the AI assistant. Review the details before sharing.
+            </p>
+          </div>
+        </div>
+      )}
+
       <div className="grid gap-6 lg:grid-cols-[1fr_1.1fr]">
-        {/* LEFT SIDE */}
+        {/* =====================================================
+            LEFT SIDE
+        ===================================================== */}
+
         <div className="space-y-6">
           {/* Artisan */}
+
           <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
             <div className="flex items-center gap-2">
               <User className="h-5 w-5 text-indigo-900" />
@@ -131,6 +215,7 @@ export default function QuotationsPage() {
           </div>
 
           {/* Buyer */}
+
           <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
             <div className="flex items-center gap-2">
               <Building2 className="h-5 w-5 text-indigo-900" />
@@ -166,6 +251,7 @@ export default function QuotationsPage() {
           </div>
 
           {/* Products */}
+
           <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
             <div className="flex items-center justify-between">
               <div>
@@ -260,7 +346,10 @@ export default function QuotationsPage() {
           </div>
         </div>
 
-        {/* RIGHT SIDE */}
+        {/* =====================================================
+            RIGHT SIDE
+        ===================================================== */}
+
         <div className="lg:sticky lg:top-24 lg:self-start">
           {!generated ? (
             <EmptyQuotation />
@@ -280,6 +369,7 @@ export default function QuotationsPage() {
       </div>
 
       {/* Explanation */}
+
       <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-6">
         <div className="flex items-start gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-950 text-amber-400">
@@ -299,8 +389,8 @@ export default function QuotationsPage() {
 
             <p className="mt-3 text-xs text-stone-500">
               This prototype calculates a 5% GST estimate. Tax rules can be
-              configured later according to the artisan's actual business
-              requirements.
+              configured later according to the artisan&apos;s actual
+              business requirements.
             </p>
           </div>
         </div>
@@ -308,6 +398,10 @@ export default function QuotationsPage() {
     </div>
   );
 }
+
+// =====================================================
+// QUOTATION PREVIEW
+// =====================================================
 
 function QuotationPreview({
   artisanName,
@@ -331,6 +425,7 @@ function QuotationPreview({
   return (
     <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
       {/* Top */}
+
       <div className="border-b border-stone-200 bg-indigo-950 p-6 text-white">
         <div className="flex items-start justify-between gap-4">
           <div>
@@ -356,6 +451,7 @@ function QuotationPreview({
       </div>
 
       {/* Details */}
+
       <div className="p-6">
         <div className="grid gap-6 sm:grid-cols-2">
           <div>
@@ -394,10 +490,13 @@ function QuotationPreview({
         </div>
 
         {/* Items */}
+
         <div className="mt-8 overflow-hidden rounded-xl border border-stone-200">
           <div className="grid grid-cols-[1fr_60px_100px] bg-stone-50 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-stone-500">
             <span>Product</span>
+
             <span className="text-center">Qty</span>
+
             <span className="text-right">Amount</span>
           </div>
 
@@ -425,6 +524,7 @@ function QuotationPreview({
         </div>
 
         {/* Totals */}
+
         <div className="mt-6 ml-auto max-w-xs space-y-3">
           <div className="flex justify-between text-sm text-stone-500">
             <span>Subtotal</span>
@@ -438,7 +538,8 @@ function QuotationPreview({
             <span>GST (5%)</span>
 
             <span>
-              ₹{gst.toLocaleString("en-IN", {
+              ₹
+              {gst.toLocaleString("en-IN", {
                 maximumFractionDigits: 0,
               })}
             </span>
@@ -460,6 +561,7 @@ function QuotationPreview({
         </div>
 
         {/* Status */}
+
         <div className="mt-8 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3">
           <CheckCircle2 className="h-4 w-4 text-emerald-600" />
 
@@ -469,6 +571,7 @@ function QuotationPreview({
         </div>
 
         {/* Download */}
+
         <button
           onClick={() => window.print()}
           className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-stone-200 px-4 py-3 text-sm font-semibold text-stone-700 transition hover:bg-stone-50"
@@ -480,6 +583,10 @@ function QuotationPreview({
     </div>
   );
 }
+
+// =====================================================
+// EMPTY QUOTATION
+// =====================================================
 
 function EmptyQuotation() {
   return (
@@ -493,12 +600,16 @@ function EmptyQuotation() {
       </h2>
 
       <p className="mt-2 max-w-sm text-sm leading-relaxed text-stone-500">
-        Add your details, buyer information and products to generate a
-        professional quotation.
+        Add your details, buyer information and products to generate
+        a professional quotation.
       </p>
     </div>
   );
 }
+
+// =====================================================
+// INPUT
+// =====================================================
 
 function Input({
   label,
